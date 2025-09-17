@@ -1,0 +1,326 @@
+Absolutely, here’s a beautiful, stylish, and modern one-file Clothing Brand website! 🌟  
+All CSS and JS are embedded—fully functional with a photo background, navigation, video, sections, interactive form, and accent buttons.  
+No frameworks necessary—just drop this `index.html` into your folder and open in your browser! 👕✨
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PearWear | Modern Clothing Brand</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #17a88b;
+      --brand-dark: #15876e;
+      --primary: #212121;
+      --light: #fff;
+      --shadow: 0 2px 16px rgba(0,0,0,.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; font-family: 'Montserrat', Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height:100vh;
+      color:var(--primary);
+      position: relative;
+      z-index: 0;
+    }
+    .overlay {
+      background:linear-gradient(rgba(20,20,20,.55),rgba(30, 200,195,.24));
+      position:fixed; top:0; left:0;width:100vw;height:100vh; z-index:0;
+      pointer-events:none;
+    }
+    nav {
+      background: rgba(255,255,255,0.92);
+      box-shadow:var(--shadow);
+      padding: 0.7rem 4vw 0.7rem 2vw;
+      display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; z-index:2; transition:.2s;
+      border-bottom:1.5px solid #eee;
+    }
+    .brand { font-weight:bold; font-size:1.6rem; color:var(--brand); letter-spacing:0.06em; text-shadow:1px 2px 16px #fff5;}
+    nav ul {
+      list-style:none;margin:0;padding:0; display:flex;gap:1.7em;
+      align-items:center;
+    }
+    nav a {
+      text-decoration:none; color:var(--primary); font-size:1rem; padding:0.35em 0.4em;
+      border-radius:5px; transition:.15s background, .15s color;
+      font-weight:500;
+    }
+    nav a:hover, nav .active {
+      background:var(--brand);
+      color:var(--light);
+    }
+    header {
+      padding:11vh 0 6vh 0;
+      text-align: center;
+      color:var(--light);
+      text-shadow:1px 2px 16px #17325a66;
+      backdrop-filter: blur(0.5px);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {font-size:2.7rem; margin:0.5em 0 0.23em 0;}
+    header p {font-size:1.25rem; max-width:620px; margin:0 auto 1.6em auto; color:#f3f6ff;}
+    .cta-btn {
+      background:var(--brand);
+      color:var(--light);
+      border:none; border-radius:30px;
+      padding:.7em 2.2em; font-size:1.15rem; letter-spacing:0.04em; font-weight:bold;
+      cursor:pointer;box-shadow:var(--shadow); margin-top:1.2em;
+      transition:.14s box-shadow,.09s background;
+    }
+    .cta-btn:hover {background:var(--brand-dark);}
+    .main-section {
+      background:rgba(255,255,255,0.97);
+      margin:2.5em auto;
+      border-radius:21px;
+      box-shadow: var(--shadow);
+      max-width:1020px;
+      padding:2.5em 2em;
+      margin-bottom:2.5em;
+      display: flex;
+      align-items: flex-start;
+      gap:2.2em;
+    }
+    .section-content {
+      flex:1 1 50%;
+    }
+    .main-section img, .main-section video {
+      max-width:360px; border-radius:12px; box-shadow:0 2px 12px #0002;
+      width:100%;
+      display:block;
+    }
+    section {
+      margin: 3em auto;
+      max-width:980px;
+      padding:1.3em;
+      background:rgba(248,251,255,0.97);
+      border-radius:17px;
+      box-shadow:0 2px 16px #d3d8ff44;
+      display:flex;gap:1.7em; align-items:center;
+      flex-wrap:wrap;
+    }
+    .section-img {
+      flex:0 0 240px;
+      min-width:200px;
+      max-width:220px
+    }
+    .section-img img {
+      border-radius:1em;box-shadow:0 2px 12px #0001; width:100%;
+    }
+    .section-desc {
+      flex: 1 1 310px;
+      font-size:1.08rem;
+    }
+    h2 {color:var(--brand);font-size:1.7rem;}
+    .features-list {
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:1.4em 2.5em; font-size:1.08rem;
+      margin: 1.6em 0 0.7em 0;
+    }
+    .features-list li {
+      list-style: none; position: relative; padding-left:2em;
+      margin-bottom:0.6em;
+    }
+    .features-list li:before {
+      content:'✔';
+      color:var(--brand); font-size:1.1em; position:absolute; left:0;top:0;
+      font-weight:bold;
+    }
+    form {
+      margin-top:1em; margin-bottom:0.2em;
+      display:grid;gap:1em 1.5em; grid-template-columns:1fr 1fr;
+      background: none;
+    }
+    form label {
+      font-weight:600; margin-bottom:0.35em; display:block;
+      color:var(--brand-dark);
+    }
+    form input, form textarea {
+      width:100%; padding:0.7em 1em; border-radius:7px; border:1.1px solid #dceeff;
+      font-size:1em; margin-bottom: 0.6em; font-family: inherit;
+      background: #fff;
+      transition: border .12s;
+    }
+    form input:focus, form textarea:focus {
+      border:1.1px solid var(--brand);
+      outline: none;
+    }
+    form textarea { grid-column:1/3; min-height:74px; }
+    form button {
+      background:var(--brand-dark); color:var(--light);
+      padding:0.7em 2em; font-size:1.11em; border:none; border-radius:22px; cursor:pointer;
+      margin-top:0.4em; grid-column:2/3; justify-self:end;
+      transition:.14s background;
+    }
+    form button:hover {background:var(--brand);}
+    .message {
+      grid-column:1/3; 
+      background: #f0fff4; color: #24a67f;
+      border-radius:7px; font-size:1rem;
+      padding:0.7em 1.1em; margin-bottom:0.7em;display:none;
+    }
+    footer {
+      background: #fffefbda;
+      color:#ababab;
+      text-align:center;
+      padding:1.5em 0 1em 0;font-size:0.99rem;
+      border-top:1.5px solid #eee;
+      position:relative;
+      z-index:1;
+    }
+    @media (max-width:850px) {
+      .main-section {flex-direction:column;align-items:center;text-align:center;}
+      .main-section img, .main-section video {margin:0 auto;}
+      section {flex-direction:column;align-items:center}
+      .section-img {margin-bottom:1em;}
+      .section-desc {text-align:center;}
+      form {grid-template-columns:1fr;}
+      form button, .message {grid-column:1;}
+      .features-list {grid-template-columns:1fr;}
+    }
+    @media (max-width:510px) {
+      header h1 {font-size:2.1rem;}
+      nav .brand {font-size:1.12rem;}
+      .main-section, section {padding:1.1em;}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <nav>
+    <span class="brand">PearWear</span>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <header id="home">
+    <h1>Wear Your Confidence</h1>
+    <p>Discover the newest arrivals from PearWear—unbeatable style, crafted with the planet in mind 🌱</p>
+    <button class="cta-btn" onclick="window.scrollTo(0,document.getElementById('shop').offsetTop-65)">Shop Now</button>
+  </header>
+  <div class="main-section" id="shop">
+    <div class="section-content">
+      <h2>Curated Styles Just for You</h2>
+      <p>
+        Our Summer '24 Collection combines sustainable fabrics with trendy designs, perfect for every occasion. <br>
+        Browse featured looks and upgrade your wardrobe today!
+      </p>
+      <ul class="features-list">
+        <li>Eco-conscious materials</li>
+        <li>Fast worldwide shipping</li>
+        <li>Unisex fits & inclusive sizing</li>
+        <li>Easy 30-day free returns</li>
+      </ul>
+      <button class="cta-btn" onclick="alert('Visit the full collection soon!')">Explore Collection</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Model With PearWear Shirt"/>
+  </div>
+  <section id="video">
+    <div class="section-img">
+      <video width="100%" controls poster="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Sorry, your browser doesn't support embedded videos.
+      </video>
+    </div>
+    <div class="section-desc">
+      <h2>PearWear in Action</h2>
+      <p>
+        Watch how confidence looks in our latest short runway film. Fun, bold, and uniquely you—just like all our pieces!
+      </p>
+      <button class="cta-btn" onclick="document.querySelector('video').play();">Play Video</button>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-img">
+      <img src="https://images.unsplash.com/photo-1453895980856-1e7d006d8325?auto=format&fit=crop&w=400&q=80" alt="Closeup of Sustainable Fabric">
+    </div>
+    <div class="section-desc">
+      <h2>About PearWear</h2>
+      <p>
+        <strong>PearWear</strong> started as a passion project to bring stylish, eco-friendly clothing to everyone.
+        <br><br>
+        From design to doorstep, we care about the planet <b>and</b> your closet. Every piece supports ethical production and positive change.
+      </p>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="section-img"><img src="https://images.unsplash.com/photo-1424746219973-8fe3bd07d8e3?auto=format&fit=crop&w=400&q=80" alt="PearWear Office Location"></div>
+    <div class="section-desc">
+      <h2>Contact Us</h2>
+      <p>Have a question, want to collaborate, or just say hi? <br> Our team can't wait to hear from you!</p>
+      <form id="contactForm" autocomplete="off">
+        <div class="message" id="formMessage"></div>
+        <label for="name">Name *</label>
+        <input id="name" name="name" type="text" required maxlength="56" placeholder="e.g. Taylor Swift">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required maxlength="74" placeholder="your@email.com">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" required maxlength="280" placeholder="How can we help?"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+  <footer>
+    &copy; <span id="year"></span> PearWear. Crafted with ♥ in San Francisco | Follow us on 
+    <a href="#" style="color:#1ba085;text-decoration:underline;">Instagram</a>
+  </footer>
+  <script>
+    // Navigation highlighting
+    const navLinks = document.querySelectorAll('nav ul a');
+    navLinks.forEach(link => {
+      link.onclick = () => {
+        navLinks.forEach(l=>l.classList.remove('active'));
+        link.classList.add('active');
+      };
+    });
+
+    // Smooth scroll for navigation
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = link.getAttribute('href').slice(1);
+        const section = document.getElementById(targetId);
+        if(section) {
+          e.preventDefault();
+          window.scrollTo({ top: section.offsetTop - 60, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form handling
+    document.getElementById('contactForm').onsubmit = function(event) {
+      event.preventDefault();
+      // Validate in JS for demo purposes:
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const msg  = this.message.value.trim();
+      const formMsg = document.getElementById('formMessage');
+      if(!name || !email || !msg) {
+        formMsg.style.display='block';
+        formMsg.style.background='#fff6f0';
+        formMsg.style.color='#d43a24';
+        formMsg.textContent='Please fill all fields properly.';
+        return;
+      }
+      formMsg.style.display='block';
+      formMsg.style.background = '#f0fff4';
+      formMsg.style.color = '#1c7055';
+      formMsg.textContent= 'Thank you! We\'ll reply soon, ' + name + ' 👋';
+      setTimeout(()=>{formMsg.style.display='none'; },2700);
+      this.reset();
+    };
+
+    // Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
